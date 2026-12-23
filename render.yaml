@@ -1,0 +1,9 @@
+# Render Blueprint — Ahmed Mart static store
+# Render dashboard mein: New > Blueprint > apna GitHub repo select karein,
+# ya New > Static Site bana kar yehi settings manually daal dein.
+services:
+  - type: web
+    name: ahmed-mart
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

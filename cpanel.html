@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Mart — cPanel</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--navy:#0b1e4b;--navy2:#122a63;--gold:#f5b301;--green:#128c4a;--ink:#14213d;--muted:#5b6b8c;--bg:#f4f6fb;--line:#e3e9f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+header{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:19px}
+header .sp{flex:1}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);
+  border-radius:999px;padding:7px 15px;font-weight:800;font-size:13.5px;text-decoration:none}
+main{max-width:920px;margin:0 auto;padding:16px 14px 60px;display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 14px rgba(11,30,75,.09)}
+.card h2{color:var(--navy);font-size:18px;margin-bottom:6px}
+.card p.sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:800;color:var(--navy);display:grid;gap:5px}
+input,select,textarea{padding:11px 13px;border:2px solid var(--line);border-radius:11px;font:inherit;
+  font-weight:500;outline:none;width:100%;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{resize:vertical}
+.full{grid-column:1/-1}
+.btn{border:none;border-radius:999px;padding:12px 22px;font-weight:900;font-size:15px}
+.btn-green{background:linear-gradient(90deg,var(--green),#1db954);color:#fff;box-shadow:0 4px 14px rgba(18,140,74,.35)}
+.btn-navy{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#ffd54d}
+.btn-gold{background:var(--gold);color:#3a2a00}
+.btn-ghost{background:#fff;border:2px solid var(--line);color:var(--navy)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{display:none;border-radius:11px;padding:11px 14px;font-weight:700;font-size:14px;line-height:1.55;margin-top:12px}
+.msg.show{display:block}
+.msg.ok{background:#e8f7ee;color:#0b6e39;border:1px solid #b6e4c6}
+.msg.err{background:#ffeef3;color:#b00040;border:1px solid #ffc2d4}
+.msg.info{background:#eef2fb;color:var(--navy);border:1px solid var(--line)}
+.switch{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:14px}
+.switch input{width:22px;height:22px;accent-color:var(--green)}
+.thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+.thumb{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:none;
+  background:rgba(176,0,64,.92);color:#fff;font-weight:900;font-size:13px}
+.plist{display:grid;gap:10px}
+.pitem{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pitem img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#e9eef8;flex:none}
+.pitem .info{flex:1;min-width:0}
+.pitem .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitem .info span{font-size:13px;color:var(--muted)}
+.pitem .info .pr{color:var(--green);font-weight:900}
+.small-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;color:var(--navy)}
+.small-btn.danger{color:#b00040;border-color:#ffc2d4}
+.badge{display:inline-block;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;background:#e8f7ee;color:#0b6e39}
+.badge.off{background:#ffeef3;color:#b00040}
+.login-wrap{max-width:420px;margin:8vh auto;padding:0 14px}
+code{background:#eef2fb;padding:1px 7px;border-radius:6px;font-size:13px}
+ol.steps{margin:6px 0 0 20px;line-height:1.75;font-size:14px;color:#2c3a58}
+.hidden{display:none!important}
+.brand-logo{width:34px;height:34px;border-radius:9px;object-fit:cover;vertical-align:middle}
+.login-logo{width:72px;height:72px;border-radius:18px;object-fit:cover;margin-bottom:10px;box-shadow:0 4px 14px rgba(11,30,75,.25)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN (sirf cpanel.html mein; admin.html mein band hota hai) -->
+<div id="loginView" class="login-wrap hidden">
+  <div class="card">
+    <img class="login-logo" src="assets/logo.png" alt="Ahmed Mart logo">
+    <h2>Ahmed Mart cPanel</h2>
+    <p class="sub" id="loginSub">Login karein.</p>
+    <form id="loginForm" style="display:grid;gap:12px">
+      <label>Username<input id="loginUser" autocomplete="username" required></label>
+      <label>Password<input id="loginPass" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-green" type="submit" id="loginBtn">Login</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+    <p class="sub" style="margin-top:14px">Username/password sirf isi mobile/browser mein save hota hai
+      (localStorage). Kahin bheja nahi jata. Bhool jayein to browser ki site data clear karke naya bana lein.</p>
+  </div>
+</div>
+
+<div id="panelView" class="hidden">
+<header>
+  <b><img class="brand-logo" src="assets/logo.png" alt="Ahmed Mart logo"> Ahmed Mart <span id="panelKind">cPanel</span></b>
+  <span class="sp"></span>
+  <a class="hbtn" href="index.html">🏠 Store Dekhein</a>
+  <button class="hbtn hidden" id="logoutBtn" type="button">Logout</button>
+</header>
+
+<main>
+  <!-- Product form -->
+  <section class="card">
+    <h2 id="formTitle">➕ Naya Product Add Karein</h2>
+    <p class="sub">Product yahan add/edit karein, phir neeche <b>Publish to Store</b> dabayein.
+      Rate wohi likhein jo asal mein rakhna hai.</p>
+    <form id="productForm" class="grid2">
+      <label class="full">Product ka Naam *<input id="fName" required placeholder="Maslan: Wireless Earbuds Pro"></label>
+      <label>Qeemat (Rs) *<input id="fPrice" type="number" min="1" required placeholder="850"></label>
+      <label>Purani / Market Qeemat (Rs)<input id="fOldPrice" type="number" min="0" placeholder="1400"></label>
+      <label>Category
+        <select id="fCategory">
+          <option>Electronics</option><option>Beauty &amp; Care</option><option>Beauty</option><option>Health &amp; Care</option><option>Fashion</option><option>Home</option><option>Home &amp; Living</option><option>Kitchen</option><option>Kids</option><option>Toys</option><option>Watches</option><option>Tools</option><option>Bags &amp; Travel</option><option>Outdoor</option><option>Home &amp; Kitchen</option><option>Toys &amp; Kids</option>
+        </select>
+      </label>
+      <label>Lot Tag
+        <select id="fLot">
+          <option>Imported Lot</option><option>Amazon USA Lot</option><option>Hong Kong Lot</option><option>China Lot</option><option>Made in Turkey</option><option>Original Imported</option><option>Original Lot</option><option>Fresh USA Stock</option><option value="">Koi nahi</option>
+        </select>
+      </label>
+      <label>Tagline (chhoti line)<input id="fTagline" placeholder="2–4 alfaaz ki attractive line"></label>
+      <label>Tagline (Urdu)<input id="fTaglineUr" dir="rtl" placeholder="اردو ٹیگ لائن"></label>
+      <label class="full">Photos (ek ya zyada) — khud 1200px tak chhoti ho jayengi
+        <input id="fPhotos" type="file" accept="image/*" multiple>
+      </label>
+      <div class="thumbs full" id="thumbs"></div>
+      <label class="full">Description (English / Roman Urdu)
+        <textarea id="fDesc" rows="3" placeholder="Product ki mukhtasar tafseel"></textarea></label>
+      <label class="full">Description (Urdu)
+        <textarea id="fDescUr" rows="3" dir="rtl" placeholder="پروڈکٹ کی تفصیل"></textarea></label>
+      <label class="full">Highlights / Faide (har line mein ek)
+        <textarea id="fHighlights" rows="3" placeholder="Faida 1&#10;Faida 2"></textarea></label>
+      <label class="full">Highlights (Urdu, har line mein ek)
+        <textarea id="fHighlightsUr" rows="3" dir="rtl" placeholder="فائدہ 1"></textarea></label>
+      <label class="full">Specifications (har line mein ek, maslan: Size: Bara)
+        <textarea id="fSpecs" rows="4" placeholder="Size: Bara&#10;Rang: Kala"></textarea></label>
+      <label class="switch full"><input type="checkbox" id="fStock" checked> Stock mein hai (in stock)</label>
+      <div class="row full">
+        <button class="btn btn-green" type="submit" id="saveBtn">💾 Product Save Karein</button>
+        <button class="btn btn-ghost hidden" type="button" id="cancelEditBtn">Edit Cancel</button>
+      </div>
+      <div class="msg full" id="formMsg"></div>
+    </form>
+  </section>
+
+  <!-- Product list -->
+  <section class="card">
+    <h2>📦 Products (<span id="pCount">0</span>)</h2>
+    <p class="sub">Naye products sab se oopar nazar aate hain. Ye list abhi sirf isi browser mein hai —
+      live karne ke liye Publish dabayein.</p>
+    <div class="plist" id="plist"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-ghost" type="button" id="reloadBtn">🔄 Live Store Se Dobara Load Karein</button>
+    </div>
+  </section>
+
+  <!-- GitHub / Publish -->
+  <section class="card">
+    <h2>🚀 Publish to Store (GitHub → Render)</h2>
+    <p class="sub">Publish dabane se <code>catalog.json</code> aur nayi photos aap ke GitHub repo mein save hoti hain,
+      phir Render khud website update kar deta hai (taqreeban 1 minute).</p>
+    <div class="grid2">
+      <label>GitHub Username<input id="ghOwner" placeholder="aap-ka-github-username" autocomplete="off"></label>
+      <label>Repo ka Naam<input id="ghRepo" placeholder="ahmed-mart" autocomplete="off"></label>
+      <label>Branch<input id="ghBranch" placeholder="main" autocomplete="off"></label>
+      <label>GitHub Token (PAT)<input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+    </div>
+    <p class="sub" style="margin-top:12px"><b>Token banane ka tareeqa:</b></p>
+    <ol class="steps">
+      <li>GitHub kholein → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+      <li>Repository access mein sirf apna store wala repo chunein.</li>
+      <li>Permissions mein <b>Contents: Read and write</b> dein.</li>
+      <li>Token copy karke oopar wale khane mein daal dein. Token sirf isi browser mein save rehta hai,
+        aur sirf GitHub ko bheja jata hai — chat mein kabhi na bhejein.</li>
+    </ol>
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-navy" type="button" id="publishBtn">🚀 Publish to Store</button>
+      <button class="btn btn-gold" type="button" id="downloadBtn">⬇️ catalog.json Download Karein</button>
+    </div>
+    <p class="sub" style="margin-top:10px">Token na ho to catalog.json download karke khud GitHub repo mein
+      upload kar dein — website phir bhi update ho jayegi.</p>
+    <div class="msg" id="publishMsg"></div>
+  </section>
+</main>
+</div>
+
+<script src="catalog-data.js"></script>
+<script>
+/* cpanel.html mein login ON, admin.html mein OFF (admin.html is line ko badal deta hai) */
+const REQUIRE_LOGIN = true;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => "Rs " + Number(n || 0).toLocaleString("en-PK");
+const lines = v => v.split("\n").map(x => x.trim()).filter(Boolean);
+
+let products = [];
+let editingId = null;
+let formImages = []; // data URLs ya maujooda paths
+
+function showMsg(id, text, kind) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "msg show " + (kind || "info");
+}
+function hideMsg(id) { $(id).className = "msg"; }
+
+/* ---------------- Login (sirf cPanel) ---------------- */
+async function hashText(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function initLogin() {
+  if (!REQUIRE_LOGIN) { openPanel(); return; }
+  $("#panelKind").textContent = "cPanel";
+  if (sessionStorage.getItem("im_panel_auth") === "1") { openPanel(); return; }
+  const saved = JSON.parse(localStorage.getItem("im_panel_login") || "null");
+  $("#loginView").classList.remove("hidden");
+  $("#loginSub").textContent = saved
+    ? "Apna username aur password likh kar login karein."
+    : "Pehli dafa hai — apna username aur password bana lein. Agli dafa yehi chalega.";
+  $("#loginBtn").textContent = saved ? "Login" : "Username/Password Banayein";
+  $("#loginForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const user = $("#loginUser").value.trim();
+    const pass = $("#loginPass").value;
+    if (!user || pass.length < 4) {
+      showMsg("#loginMsg", "Username likhein aur password kam az kam 4 haroof ka rakhein.", "err");
+      return;
+    }
+    const passHash = await hashText(pass);
+    const current = JSON.parse(localStorage.getItem("im_panel_login") || "null");
+    if (!current) {
+      localStorage.setItem("im_panel_login", JSON.stringify({ user, passHash }));
+    } else if (current.user !== user || current.passHash !== passHash) {
+      showMsg("#loginMsg", "Username ya password ghalat hai. Dobara try karein.", "err");
+      return;
+    }
+    sessionStorage.setItem("im_panel_auth", "1");
+    $("#loginView").classList.add("hidden");
+    openPanel();
+  });
+}
+function openPanel() {
+  $("#panelView").classList.remove("hidden");
+  if (REQUIRE_LOGIN) $("#logoutBtn").classList.remove("hidden");
+  else $("#panelKind").textContent = "Admin";
+  loadGithubSettings();
+  loadProducts(false);
+}
+
+/* ---------------- Products: load / draft ---------------- */
+async function loadProducts(forceLive) {
+  const draft = localStorage.getItem("im_catalog_draft");
+  if (draft && !forceLive) {
+    try { products = JSON.parse(draft) || []; renderList(); return; } catch (e) { /* fall through */ }
+  }
+  try {
+    const res = await fetch("catalog.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("catalog.json " + res.status);
+    const data = await res.json();
+    products = Array.isArray(data) ? data : [];
+  } catch (e) {
+    // file:// par fetch fail hota hai — embedded catalog fallback istemal karein.
+    products = Array.isArray(window.AHMED_MART_CATALOG) ? window.AHMED_MART_CATALOG.slice() : [];
+  }
+  saveDraft();
+  renderList();
+}
+function saveDraft() { localStorage.setItem("im_catalog_draft", JSON.stringify(products)); }
+
+function renderList() {
+  $("#pCount").textContent = products.length;
+  const list = $("#plist");
+  if (!products.length) {
+    list.innerHTML = '<p class="sub">Abhi koi product nahi hai. Oopar wale form se pehla product add karein.</p>';
+    return;
+  }
+  list.innerHTML = products.map(p => {
+    const img = (Array.isArray(p.images) && p.images[0]) || p.image_file || "";
+    return '<div class="pitem">' +
+      (img ? '<img src="' + esc(img) + '" alt="">' : '<img alt="">') +
+      '<div class="info"><b>' + esc(p.name) + '</b>' +
+      '<span class="pr">' + money(p.price) + "</span> <span>" + esc(p.category || "") +
+      (p.lot_tag ? " • " + esc(p.lot_tag) : "") + "</span> " +
+      (p.in_stock === false ? '<span class="badge off">Out of stock</span>' : '<span class="badge">In stock</span>') +
+      "</div>" +
+      '<button class="small-btn" type="button" data-edit="' + p.id + '">✏️ Edit</button>' +
+      '<button class="small-btn danger" type="button" data-del="' + p.id + '">🗑️</button>' +
+      "</div>";
+  }).join("");
+  list.querySelectorAll("[data-edit]").forEach(b =>
+    b.addEventListener("click", () => startEdit(Number(b.dataset.edit))));
+  list.querySelectorAll("[data-del]").forEach(b =>
+    b.addEventListener("click", () => deleteProduct(Number(b.dataset.del))));
+}
+
+/* ---------------- Photo resize (max 1200px) ---------------- */
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const max = 1200;
+      let { width, height } = img;
+      if (width > max || height > max) {
+        const scale = max / Math.max(width, height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+function renderThumbs() {
+  $("#thumbs").innerHTML = formImages.map((src, i) =>
+    '<div class="thumb"><img src="' + esc(src) + '" alt="">' +
+    '<button type="button" data-thumb-del="' + i + '" aria-label="Photo hatayein">✕</button></div>').join("");
+  $("#thumbs").querySelectorAll("[data-thumb-del]").forEach(b =>
+    b.addEventListener("click", () => { formImages.splice(Number(b.dataset.thumbDel), 1); renderThumbs(); }));
+}
+
+/* ---------------- Add / edit / delete ---------------- */
+function resetForm() {
+  editingId = null;
+  formImages = [];
+  $("#productForm").reset();
+  $("#fStock").checked = true;
+  $("#formTitle").textContent = "➕ Naya Product Add Karein";
+  $("#saveBtn").textContent = "💾 Product Save Karein";
+  $("#cancelEditBtn").classList.add("hidden");
+  renderThumbs();
+}
+function startEdit(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingId = id;
+  $("#fName").value = p.name || "";
+  $("#fPrice").value = p.price || "";
+  $("#fOldPrice").value = p.old_price || "";
+  ensureOption("#fCategory", p.category || "Electronics");
+  $("#fCategory").value = p.category || "Electronics";
+  ensureOption("#fLot", p.lot_tag || "");
+  $("#fLot").value = p.lot_tag || "";
+  $("#fTagline").value = p.tagline || "";
+  $("#fTaglineUr").value = p.tagline_ur || "";
+  $("#fDesc").value = p.full_description || p.description || "";
+  $("#fDescUr").value = p.full_description_ur || p.description_ur || "";
+  $("#fHighlights").value = (p.highlights || []).join("\n");
+  $("#fHighlightsUr").value = (p.highlights_ur || []).join("\n");
+  $("#fSpecs").value = (Array.isArray(p.specs) ? p.specs : []).join("\n");
+  $("#fStock").checked = p.in_stock !== false;
+  formImages = (Array.isArray(p.images) && p.images.length)
+    ? p.images.slice() : (p.image_file ? [p.image_file] : []);
+  renderThumbs();
+  $("#formTitle").textContent = "✏️ Product Edit Karein: " + p.name;
+  $("#saveBtn").textContent = "💾 Tabdeeli Save Karein";
+  $("#cancelEditBtn").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function deleteProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm('"' + p.name + '" delete kar dein? Publish karne par store se bhi hat jayega.')) return;
+  products = products.filter(x => x.id !== id);
+  if (editingId === id) resetForm();
+  saveDraft();
+  renderList();
+  showMsg("#formMsg", "Product delete ho gaya. Live store se hatane ke liye Publish dabayein.", "info");
+}
+function ensureOption(sel, val) {
+  if (!val) return;
+  const el = $(sel);
+  if (![...el.options].some(o => o.value === val)) el.add(new Option(val, val));
+}
+function specsToDetailed(specs) {
+  return specs.map(s => {
+    const i = s.indexOf(":");
+    return i > 0 ? [s.slice(0, i).trim(), s.slice(i + 1).trim()] : [s, ""];
+  }).filter(r => r[0]);
+}
+
+$("#fPhotos").addEventListener("change", async e => {
+  const files = [...e.target.files];
+  for (const f of files) {
+    try { formImages.push(await resizePhoto(f)); }
+    catch (err) { showMsg("#formMsg", "Ek photo parhi nahi ja saki: " + f.name, "err"); }
+  }
+  e.target.value = "";
+  renderThumbs();
+});
+$("#cancelEditBtn").addEventListener("click", resetForm);
+$("#reloadBtn").addEventListener("click", async () => {
+  if (!confirm("Live store se products dobara load karein? Is browser ki ghair-publish shuda tabdeeliyan khatam ho jayengi.")) return;
+  localStorage.removeItem("im_catalog_draft");
+  await loadProducts(true);
+  resetForm();
+});
+$("#logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("im_panel_auth");
+  location.reload();
+});
+
+$("#productForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#fName").value.trim();
+  const price = Number($("#fPrice").value);
+  const oldPrice = Number($("#fOldPrice").value) || 0;
+  if (!name || !(price > 0)) {
+    showMsg("#formMsg", "Product ka naam aur sahi qeemat lazmi hai.", "err");
+    return;
+  }
+  const specs = lines($("#fSpecs").value);
+  const data = {
+    name,
+    price,
+    old_price: oldPrice > price ? oldPrice : 0,
+    lot_tag: $("#fLot").value,
+    category: $("#fCategory").value,
+    in_stock: $("#fStock").checked,
+    is_sample: false,
+    tagline: $("#fTagline").value.trim(),
+    tagline_ur: $("#fTaglineUr").value.trim(),
+    description: $("#fDesc").value.trim(),
+    description_ur: $("#fDescUr").value.trim(),
+    full_description: $("#fDesc").value.trim(),
+    full_description_ur: $("#fDescUr").value.trim(),
+    highlights: lines($("#fHighlights").value),
+    highlights_ur: lines($("#fHighlightsUr").value),
+    specs,
+    detailed_specs: specsToDetailed(specs),
+    detailed_specs_ur: specsToDetailed(specs),
+    image_file: formImages[0] || "",
+    images: formImages.slice()
+  };
+  if (editingId != null) {
+    const i = products.findIndex(x => x.id === editingId);
+    if (i >= 0) products[i] = { ...products[i], ...data, id: editingId };
+    showMsg("#formMsg", "✅ Tabdeeli save ho gayi. Live karne ke liye neeche Publish dabayein.", "ok");
+  } else {
+    const id = products.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0) + 1;
+    products.unshift({ id, ...data }); // naya product sab se oopar
+    showMsg("#formMsg", "✅ Product add ho gaya. Live karne ke liye neeche Publish dabayein.", "ok");
+  }
+  saveDraft();
+  renderList();
+  resetForm();
+});
+
+/* ---------------- GitHub settings + publish ---------------- */
+function loadGithubSettings() {
+  const s = JSON.parse(localStorage.getItem("im_github") || "{}");
+  $("#ghOwner").value = s.owner || "";
+  $("#ghRepo").value = s.repo || "";
+  $("#ghBranch").value = s.branch || "main";
+  $("#ghToken").value = s.token || "";
+}
+function saveGithubSettings() {
+  const s = {
+    owner: $("#ghOwner").value.trim(),
+    repo: $("#ghRepo").value.trim(),
+    branch: $("#ghBranch").value.trim() || "main",
+    token: $("#ghToken").value.trim()
+  };
+  localStorage.setItem("im_github", JSON.stringify(s));
+  return s;
+}
+["ghOwner", "ghRepo", "ghBranch", "ghToken"].forEach(id =>
+  document.addEventListener("DOMContentLoaded", () =>
+    $("#" + id).addEventListener("change", saveGithubSettings)));
+
+const b64encode = str => btoa(unescape(encodeURIComponent(str)));
+
+async function githubPutFile(settings, path, base64Content, message) {
+  const api = "https://api.github.com/repos/" + settings.owner + "/" + settings.repo +
+    "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+  const headers = {
+    "Authorization": "Bearer " + settings.token,
+    "Accept": "application/vnd.github+json",
+    "Content-Type": "application/json"
+  };
+  let sha;
+  const getRes = await fetch(api + "?ref=" + encodeURIComponent(settings.branch), { headers });
+  if (getRes.ok) { sha = (await getRes.json()).sha; }
+  else if (getRes.status !== 404) {
+    throw new Error("GitHub se file parhne mein masla (" + getRes.status + "). Username, repo aur token check karein.");
+  }
+  const body = { message, content: base64Content, branch: settings.branch };
+  if (sha) body.sha = sha;
+  const putRes = await fetch(api, { method: "PUT", headers, body: JSON.stringify(body) });
+  if (!putRes.ok) {
+    let detail = "";
+    try { detail = (await putRes.json()).message || ""; } catch (e) { /* ignore */ }
+    throw new Error("GitHub par save nahi hua (" + putRes.status + ") " + detail);
+  }
+}
+
+/* Publish se pehle data-URL photos ko assets/ files mein badlein */
+function prepareForPublish() {
+  const uploads = []; // {path, base64}
+  const catalog = products.map(p => {
+    const copy = JSON.parse(JSON.stringify(p));
+    const imgs = (Array.isArray(copy.images) && copy.images.length)
+      ? copy.images : (copy.image_file ? [copy.image_file] : []);
+    copy.images = imgs.map((src, i) => {
+      if (typeof src === "string" && src.startsWith("data:image/")) {
+        const path = "assets/product-" + copy.id + "-" + (i + 1) + ".jpg";
+        uploads.push({ path, base64: src.split(",")[1] });
+        return path;
+      }
+      return src;
+    });
+    copy.image_file = copy.images[0] || "";
+    return copy;
+  });
+  return { catalog, uploads };
+}
+
+$("#publishBtn").addEventListener("click", async () => {
+  const s = saveGithubSettings();
+  if (!s.owner || !s.repo || !s.token) {
+    showMsg("#publishMsg", "Pehle GitHub username, repo ka naam aur token likhein. Token na ho to neeche se catalog.json download karke khud upload kar dein.", "err");
+    return;
+  }
+  const btn = $("#publishBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ Publish ho raha hai…";
+  try {
+    const { catalog, uploads } = prepareForPublish();
+    for (const up of uploads) {
+      await githubPutFile(s, up.path, up.base64, "Product photo: " + up.path);
+    }
+    await githubPutFile(s, "catalog.json",
+      b64encode(JSON.stringify(catalog, null, 2)), "Update catalog.json from cPanel");
+    // Local draft ko bhi published paths ke saath update kar dein
+    products = catalog;
+    saveDraft();
+    renderList();
+    showMsg("#publishMsg",
+      "✅ Publish ho gaya! Render taqreeban 1 minute mein website update kar dega. Phir store khol kar check kar lein.", "ok");
+  } catch (err) {
+    showMsg("#publishMsg", "❌ " + err.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🚀 Publish to Store";
+  }
+});
+
+$("#downloadBtn").addEventListener("click", () => {
+  const { catalog } = prepareForPublish();
+  const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "catalog.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showMsg("#publishMsg",
+    "⬇️ catalog.json download ho gayi. Ise apne GitHub repo mein purani catalog.json ki jagah upload kar dein. " +
+    "Note: nayi photos is tareeqay se alag upload karni hongi, is liye GitHub token wala Publish zyada asaan hai.", "info");
+});
+
+initLogin();
+</script>
+</body>
+</html>

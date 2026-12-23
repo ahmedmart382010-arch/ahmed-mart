@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Mart — Imported Lots, Aadhi Qeemat Par</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta name="description" content="Imported Products — Market Se Aadhi Qeemat Par! 3-Day Check Warranty • Packing Video • COD All Over Pakistan">
+<style>
+:root{
+  --navy:#0b1e4b; --navy2:#122a63; --gold:#f5b301; --green:#128c4a; --green2:#25d366;
+  --ink:#14213d; --muted:#5b6b8c; --bg:#f4f6fb; --card:#fff; --line:#e3e9f5;
+  --grad:linear-gradient(90deg,#ff7a18,#ff2e88,#7b2ff7,#00b4db,#00c853);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:64px}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* Top green strip */
+.top-strip{position:relative;overflow:hidden;background:linear-gradient(90deg,#0b6e39,#128c4a,#1db954);color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;font-weight:700;font-size:14px;width:100%;text-align:center}
+.top-strip::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-100%);animation:shine 3.5s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.visitor-pill{background:linear-gradient(90deg,#ffd54d,var(--gold));color:#4a3200;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;z-index:1}
+.top-strip span{z-index:1}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;
+  display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 12px rgba(11,30,75,.35)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:.2px;white-space:nowrap}
+.logo-mark{width:40px;height:40px;border-radius:11px;overflow:hidden;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+.logo small{display:block;font-size:10px;font-weight:600;color:#ffd54d;letter-spacing:.4px}
+.header-spacer{flex:1}
+.lang-toggle{display:flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang-toggle button{padding:5px 12px;font-weight:800;font-size:13px;color:#fff}
+.lang-toggle button.active{background:var(--gold);color:#3a2a00}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.12)}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+.cart-badge{position:absolute;top:-4px;inset-inline-end:-4px;background:#ff2e88;color:#fff;font-size:11px;font-weight:800;
+  min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+
+/* Search bar */
+.search-wrap{max-height:0;overflow:hidden;transition:max-height .25s ease;background:var(--navy2)}
+.search-wrap.open{max-height:76px}
+.search-inner{display:flex;gap:8px;padding:10px 14px}
+.search-inner input{flex:1;padding:11px 14px;border-radius:999px;border:2px solid var(--gold);font-size:15px;outline:none;min-width:0}
+.search-inner button{background:var(--gold);color:#3a2a00;font-weight:800;border-radius:999px;padding:0 18px}
+
+/* Intro */
+.intro{text-align:center;padding:20px 12px 6px}
+.intro h1{font-size:clamp(17px,4.6vw,34px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradSlide 6s linear infinite}
+@keyframes gradSlide{to{background-position:200% 0}}
+.intro .sub{margin-top:7px;font-weight:700;color:var(--navy);font-size:clamp(12px,3.4vw,16px)}
+.trust-badge{display:inline-block;margin-top:11px;padding:6px 16px;border-radius:999px;color:#fff;font-weight:800;font-size:13px;
+  background:linear-gradient(90deg,#ff7a18,#ff2e88);animation:flash 1.8s ease-in-out infinite;box-shadow:0 4px 14px rgba(255,46,136,.35)}
+@keyframes flash{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.78;transform:scale(.985)}}
+
+/* Chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 12px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 16px;border-radius:999px;font-weight:800;font-size:13.5px;background:#fff;color:var(--navy);
+  border:2px solid var(--line);transition:.15s}
+.chip.active{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#ffd54d;border-color:var(--gold)}
+.sort-chips .chip{background:#111;color:#ddd;border-color:#111}
+.sort-chips .chip.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.section-title{padding:14px 14px 2px;font-size:19px;font-weight:900;color:var(--navy)}
+
+/* Product grid: 2 per row on mobile */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px;padding:16px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto}}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(11,30,75,.10);
+  display:flex;flex-direction:column;animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slider{position:relative;aspect-ratio:1/1;background:#e9eef8;overflow:hidden}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.slider img.on{opacity:1}
+.no-photo{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:#9db2d8}
+.dots{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 0 3px rgba(0,0,0,.4)}
+.dots i.on{background:var(--gold);width:16px;border-radius:99px}
+.discount-badge{position:absolute;top:8px;inset-inline-start:8px;z-index:2;background:linear-gradient(90deg,#ff2e88,#ff7a18);
+  color:#fff;font-weight:900;font-size:12px;padding:3px 9px;border-radius:999px}
+.lot-tag{position:absolute;top:8px;inset-inline-end:8px;z-index:2;background:rgba(11,30,75,.88);color:#ffd54d;
+  font-weight:800;font-size:10.5px;padding:3px 8px;border-radius:999px}
+.stock-out{position:absolute;inset:0;z-index:3;background:rgba(10,15,30,.55);color:#fff;display:grid;place-items:center;
+  font-weight:900;font-size:17px;letter-spacing:.5px}
+.card-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card-name{font-weight:800;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-tagline{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:2px}
+.price{color:var(--green);font-weight:900;font-size:18px}
+.old-price{color:#98a4bd;text-decoration:line-through;font-size:13px;font-weight:600}
+.card-actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.add-btn{flex:1;background:linear-gradient(90deg,var(--green),#1db954);color:#fff;font-weight:900;border-radius:999px;
+  padding:10px 6px;font-size:13.5px;box-shadow:0 4px 12px rgba(18,140,74,.35)}
+.add-btn:disabled{background:#b9c3d6;box-shadow:none;cursor:not-allowed}
+.round-btn{width:38px;height:38px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;background:#fff}
+.round-btn.wished{border-color:#ff2e88;color:#ff2e88;background:#ffeef5}
+
+/* Empty state */
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;background:#fff;border-radius:18px;border:2px dashed var(--line)}
+.empty .big{font-size:52px}
+.empty h2{color:var(--navy);margin:10px 0 6px}
+.empty p{color:var(--muted);max-width:420px;margin:0 auto}
+
+/* Detail view */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(6,12,30,.6);display:none}
+.overlay.open{display:block}
+.detail{position:fixed;inset:0;z-index:61;background:#fff;overflow-y:auto;display:none}
+.detail.open{display:block}
+.detail-inner{max-width:860px;margin:0 auto;padding:0 0 90px}
+.detail-top{position:sticky;top:0;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;
+  display:flex;align-items:center;gap:10px;padding:11px 14px;z-index:5}
+.detail-top b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-gallery{position:relative;aspect-ratio:1/1;max-height:520px;background:#e9eef8;overflow:hidden}
+@media(min-width:700px){.detail-gallery{aspect-ratio:16/10}}
+.detail-gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
+.detail-gallery img.on{opacity:1}
+.gal-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:42px;border-radius:50%;
+  background:rgba(11,30,75,.75);color:#fff;font-size:20px;display:grid;place-items:center}
+.gal-prev{inset-inline-start:10px}.gal-next{inset-inline-end:10px}
+.detail-body{padding:16px}
+.detail-body h2{font-size:23px;color:var(--navy);line-height:1.25}
+.compare-banner{margin:14px 0;border-radius:14px;padding:13px 15px;color:#fff;font-weight:800;
+  background:linear-gradient(90deg,#ff7a18,#ff2e88,#7b2ff7);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.detail-body h3{color:var(--navy);margin:18px 0 8px;font-size:17px}
+.detail-body p{line-height:1.65;color:#2c3a58}
+.highlights{list-style:none;display:grid;gap:7px}
+.highlights li{background:#eef7f0;border-inline-start:4px solid var(--green);padding:9px 12px;border-radius:8px;font-weight:600}
+table.specs{width:100%;border-collapse:collapse;font-size:14.5px}
+table.specs th,table.specs td{border:1px solid var(--line);padding:9px 12px;text-align:start}
+table.specs th{background:#eef2fb;color:var(--navy);width:38%}
+.detail-cta{position:fixed;bottom:0;left:0;right:0;z-index:62;background:#fff;border-top:1px solid var(--line);
+  padding:11px 14px calc(11px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center}
+.detail-cta.open{display:flex}
+.qty{display:flex;align-items:center;gap:2px;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:36px;height:40px;font-size:19px;font-weight:900;color:var(--navy)}
+.qty b{min-width:26px;text-align:center}
+.cta-add{flex:1;background:linear-gradient(90deg,var(--green),#1db954);color:#fff;font-weight:900;border-radius:999px;padding:13px;font-size:15px}
+.cta-add:disabled{background:#b9c3d6}
+
+/* Cart drawer */
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,94vw);background:#fff;z-index:71;
+  transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-6px 0 30px rgba(0,0,0,.25)}
+[dir="rtl"] .drawer{transform:translateX(-105%)}
+.drawer.open{transform:none}
+.drawer-head{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:17px}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 16px}
+.cart-item{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item img{width:62px;height:62px;border-radius:11px;object-fit:cover;background:#e9eef8;flex:none}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .info span{color:var(--green);font-weight:800;font-size:14px}
+.remove-btn{color:#d81b60;font-size:18px;padding:6px}
+.cart-empty{text-align:center;color:var(--muted);padding:44px 10px}
+.cart-empty .big{font-size:46px}
+.total-row{display:flex;justify-content:space-between;font-weight:900;font-size:17px;color:var(--navy);padding:13px 0 4px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+.checkout{margin-top:16px;display:grid;gap:10px}
+.checkout h3{color:var(--navy)}
+.checkout label{font-size:13px;font-weight:800;color:var(--navy);display:grid;gap:5px}
+.checkout input,.checkout textarea{padding:11px 13px;border:2px solid var(--line);border-radius:11px;font:inherit;font-weight:500;outline:none;width:100%}
+.checkout input:focus,.checkout textarea:focus{border-color:var(--gold)}
+.order-btn{background:linear-gradient(90deg,#128c4a,#25d366);color:#fff;font-weight:900;font-size:16px;
+  border-radius:999px;padding:14px;width:100%;box-shadow:0 5px 16px rgba(18,140,74,.4)}
+.form-error{display:none;background:#ffeef3;color:#b00040;border:1px solid #ffc2d4;border-radius:11px;padding:10px 13px;font-weight:700;font-size:13.5px;line-height:1.5}
+.form-error.show{display:block}
+
+/* FAQ + footer */
+.faq{max-width:860px;margin:26px auto 0;padding:0 14px}
+.faq h2{color:var(--navy);margin-bottom:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin-bottom:9px}
+.faq summary{font-weight:800;cursor:pointer;color:var(--navy)}
+.faq p{margin-top:8px;color:#2c3a58;line-height:1.6}
+footer{margin-top:34px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#dbe5ff;padding:28px 16px 22px;text-align:center}
+footer .f-logo{font-weight:900;font-size:21px;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+footer .f-logo img{width:42px;height:42px;border-radius:11px;object-fit:cover}
+footer .f-tag{color:#ffd54d;font-weight:700;font-size:13px;margin:3px 0 15px}
+footer a{color:#ffd54d;font-weight:700;text-decoration:none}
+footer .f-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:13px 0;font-size:14px}
+footer .small{font-size:12px;color:#93a7d4;margin-top:12px;line-height:1.7}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -3px 16px rgba(11,30,75,.10)}
+.bottom-nav button{padding:8px 2px 7px;font-size:11.5px;font-weight:800;color:var(--muted);display:grid;gap:1px;justify-items:center;position:relative}
+.bottom-nav button .ic{font-size:20px}
+.bottom-nav button.active{color:var(--navy)}
+@media(min-width:900px){.bottom-nav{display:none}body{padding-bottom:0}}
+
+/* Toast */
+.toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);z-index:90;background:var(--navy);color:#fff;
+  font-weight:800;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;
+  box-shadow:0 8px 26px rgba(0,0,0,.3);font-size:14px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+[dir="rtl"] body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<button class="top-strip" id="topStrip" type="button">
+  <span>💬 <span data-i18n="joinGroup">WhatsApp Par Order Karein</span></span>
+  <span class="visitor-pill" id="visitorPill">👁 5,000+</span>
+</button>
+
+<header>
+  <div class="logo">
+    <span class="logo-mark"><img src="assets/logo.png" alt="Ahmed Mart logo"></span>
+    <span>Ahmed Mart<small data-i18n="tagline">Imported Lots, Aadhi Qeemat Par</small></span>
+  </div>
+  <div class="header-spacer"></div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" id="langEn">EN</button>
+    <button type="button" id="langUr">اردو</button>
+  </div>
+  <button class="icon-btn" id="searchBtn" type="button" aria-label="Search">🔍</button>
+  <button class="icon-btn" id="cartBtn" type="button" aria-label="Cart">🛒<span class="cart-badge" id="cartBadge" hidden>0</span></button>
+</header>
+
+<div class="search-wrap" id="searchWrap">
+  <div class="search-inner">
+    <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Product search karein…">
+    <button type="button" id="searchGo" data-i18n="search">Search</button>
+  </div>
+</div>
+
+<section class="intro">
+  <h1 data-i18n="introTitle">Imported Products — Market Se Aadhi Qeemat Par!</h1>
+  <div class="sub" data-i18n="introSub">3-Day Check Warranty • Packing Video • COD All Over Pakistan</div>
+  <div><span class="trust-badge" data-i18n="trust">⭐ Since 2020 • More Than 7,000 Happy Customers ⭐</span></div>
+</section>
+
+<nav class="chips" id="categoryChips" aria-label="Categories"></nav>
+<nav class="chips sort-chips" id="sortChips" aria-label="Sort"></nav>
+
+<h2 class="section-title" id="gridTitle" data-i18n="allProducts">All Products</h2>
+<main class="grid" id="grid"></main>
+
+<section class="faq">
+  <h2 data-i18n="faqTitle">Questions &amp; Answers</h2>
+  <details><summary data-i18n="faq1q">Order kaise karoon?</summary><p data-i18n="faq1a">Product cart mein daalein, apna naam, mobile number, sheher aur pata likhein — order seedha WhatsApp par bhej diya jayega. Payment Cash on Delivery hai, pure Pakistan mein.</p></details>
+  <details><summary data-i18n="faq2q">Warranty hai?</summary><p data-i18n="faq2a">Har product par 3-day check warranty hai. Parcel bhejne se pehle packing video bhi bheji jati hai.</p></details>
+  <details><summary data-i18n="faq3q">Delivery charges kitne hain?</summary><p data-i18n="faq3a">Delivery charges order confirm karte waqt WhatsApp par bata diye jate hain. Advance payment par 5% discount milta hai (har product par confirm karke).</p></details>
+</section>
+
+<footer>
+  <div class="f-logo"><img src="assets/logo.png" alt="Ahmed Mart logo"> Ahmed Mart</div>
+  <div class="f-tag" data-i18n="tagline">Imported Lots, Aadhi Qeemat Par</div>
+  <div id="footerContact"></div>
+  <div class="f-links">
+    <a href="#" id="footHome" data-i18n="home">Home</a>
+    <a href="#" id="footGroup" data-i18n="joinGroup">WhatsApp Par Order Karein</a>
+    <a href="admin.html" data-i18n="storeAdmin">Store Admin</a>
+  </div>
+  <div class="small" data-i18n="footerNote">Amazon USA, Hong Kong aur China ke imported lots — market se taqreeban aadhi qeemat par, working guarantee ke saath.</div>
+</footer>
+
+<nav class="bottom-nav">
+  <button type="button" id="navHome" class="active"><span class="ic">🏠</span><span data-i18n="home">Home</span></button>
+  <button type="button" id="navSearch"><span class="ic">🔍</span><span data-i18n="search">Search</span></button>
+  <button type="button" id="navWish"><span class="ic">❤️</span><span data-i18n="wishlist">Wishlist</span></button>
+  <button type="button" id="navCart"><span class="ic">🛒</span><span data-i18n="cart">Cart</span><span class="cart-badge" id="cartBadge2" hidden>0</span></button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<section class="detail" id="detail" aria-hidden="true">
+  <div class="detail-inner">
+    <div class="detail-top">
+      <button class="icon-btn" id="detailBack" type="button" aria-label="Back">⬅️</button>
+      <b id="detailTopName"></b>
+      <button class="icon-btn" id="detailShare" type="button" aria-label="Share">🔗</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</section>
+<div class="detail-cta" id="detailCta">
+  <div class="qty">
+    <button type="button" id="qtyMinus" aria-label="Quantity kam">−</button>
+    <b id="qtyVal">1</b>
+    <button type="button" id="qtyPlus" aria-label="Quantity zyada">+</button>
+  </div>
+  <button class="cta-add" id="detailAdd" type="button"></button>
+</div>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span>🛒 <span data-i18n="yourCart">Your Cart</span></span>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart">✖️</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="catalog-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
