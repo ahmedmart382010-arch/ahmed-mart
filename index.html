@@ -6,6 +6,9 @@
 <title>Ahmed Mart — Imported Lots, Aadhi Qeemat Par</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://importmart.onrender.com">
+<link rel="dns-prefetch" href="https://importmart.onrender.com">
+<link rel="preload" as="script" href="catalog-data.js">
 <meta name="description" content="Imported Products — Market Se Aadhi Qeemat Par! 3-Day Check Warranty • Packing Video • COD All Over Pakistan">
 <style>
 :root{
@@ -218,7 +221,7 @@ footer .small{font-size:12px;color:#93a7d4;margin-top:12px;line-height:1.7}
 
 <header>
   <div class="logo">
-    <span class="logo-mark"><img src="assets/logo.png" alt="Ahmed Mart logo"></span>
+    <span class="logo-mark"><img src="assets/logo.png" alt="Ahmed Mart logo" width="40" height="40" fetchpriority="high" decoding="async"></span>
     <span>Ahmed Mart<small data-i18n="tagline">Imported Lots, Aadhi Qeemat Par</small></span>
   </div>
   <div class="header-spacer"></div>
@@ -257,7 +260,7 @@ footer .small{font-size:12px;color:#93a7d4;margin-top:12px;line-height:1.7}
 </section>
 
 <footer>
-  <div class="f-logo"><img src="assets/logo.png" alt="Ahmed Mart logo"> Ahmed Mart</div>
+  <div class="f-logo"><img src="assets/logo.png" alt="Ahmed Mart logo" width="42" height="42" loading="lazy" decoding="async"> Ahmed Mart</div>
   <div class="f-tag" data-i18n="tagline">Imported Lots, Aadhi Qeemat Par</div>
   <div id="footerContact"></div>
   <div class="f-links">
@@ -306,7 +309,7 @@ footer .small{font-size:12px;color:#93a7d4;margin-top:12px;line-height:1.7}
 
 <div class="toast" id="toast"></div>
 
-<script src="catalog-data.js"></script>
-<script src="app.js"></script>
+<script defer src="catalog-data.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

@@ -246,6 +246,7 @@ function openPanel() {
 }
 
 /* ---------------- Products: load / draft ---------------- */
+let catalogIsLight = false;
 async function loadProducts(forceLive) {
   const draft = localStorage.getItem("im_catalog_draft");
   if (draft && !forceLive) {
@@ -259,11 +260,16 @@ async function loadProducts(forceLive) {
   } catch (e) {
     // file:// par fetch fail hota hai — embedded catalog fallback istemal karein.
     products = Array.isArray(window.AHMED_MART_CATALOG) ? window.AHMED_MART_CATALOG.slice() : [];
+    catalogIsLight = !!window.AHMED_MART_CATALOG_LIGHT;
   }
   saveDraft();
   renderList();
 }
-function saveDraft() { localStorage.setItem("im_catalog_draft", JSON.stringify(products)); }
+function saveDraft() {
+  // Halka embedded catalog draft mein save na karein, warna poori tafseel gum ho sakti hai.
+  if (catalogIsLight) return;
+  localStorage.setItem("im_catalog_draft", JSON.stringify(products));
+}
 
 function renderList() {
   $("#pCount").textContent = products.length;
@@ -519,6 +525,10 @@ function prepareForPublish() {
 }
 
 $("#publishBtn").addEventListener("click", async () => {
+  if (catalogIsLight) {
+    showMsg("#publishMsg", "⚠️ Abhi sirf halka catalog load hua hai. Publish karne ke liye cPanel live website (internet) se kholein, taake poori tafseel mehfooz rahe.", "err");
+    return;
+  }
   const s = saveGithubSettings();
   if (!s.owner || !s.repo || !s.token) {
     showMsg("#publishMsg", "Pehle GitHub username, repo ka naam aur token likhein. Token na ho to neeche se catalog.json download karke khud upload kar dein.", "err");
@@ -549,6 +559,10 @@ $("#publishBtn").addEventListener("click", async () => {
 });
 
 $("#downloadBtn").addEventListener("click", () => {
+  if (catalogIsLight) {
+    showMsg("#publishMsg", "⚠️ Abhi sirf halka catalog load hua hai. Publish karne ke liye cPanel live website (internet) se kholein, taake poori tafseel mehfooz rahe.", "err");
+    return;
+  }
   const { catalog } = prepareForPublish();
   const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: "application/json" });
   const a = document.createElement("a");

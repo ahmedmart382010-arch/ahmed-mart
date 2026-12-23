@@ -224,13 +224,21 @@ function visibleProducts() {
   return list;
 }
 
-function cardHtml(p) {
+function cardHtml(p, index) {
+  index = index || 0;
   const imgs = productImages(p);
   const pct = discountPct(p);
   const inStock = p.in_stock !== false;
   const slider = imgs.length
-    ? imgs.map((src, i) => '<img src="' + esc(src) + '" alt="' + esc(p.name) + '" loading="lazy" class="' +
-        (i === 0 ? "on" : "") + '">').join("") +
+    ? imgs.map((src, i) => {
+        // Sirf pehli photo foran load ho; baaki slider photos tab load hon
+        // jab card screen ke qareeb aaye (data-src) — pehla page tez khulta hai.
+        const eager = i === 0 && index < 6;
+        const prio = i === 0 && index < 2 ? ' fetchpriority="high"' : "";
+        const srcAttr = i === 0 ? 'src="' + esc(src) + '"' : 'data-src="' + esc(src) + '"';
+        return "<img " + srcAttr + ' alt="' + esc(p.name) + '" width="600" height="600" decoding="async" loading="' +
+          (eager ? "eager" : "lazy") + '"' + prio + ' class="' + (i === 0 ? "on" : "") + '">';
+      }).join("") +
       (imgs.length > 1 ? '<div class="dots">' + imgs.map((_, i) =>
         '<i class="' + (i === 0 ? "on" : "") + '"></i>').join("") + "</div>" : "")
     : '<div class="no-photo">📦</div>';
@@ -257,46 +265,53 @@ function cardHtml(p) {
     "</div></article>";
 }
 
-function renderGrid() {
-  sliderTimers.forEach(clearInterval);
-  sliderTimers = [];
-  $("#gridTitle").textContent = wishlistOnly ? t("wishlistOnly")
-    : (activeCategory === "All" ? t("allProducts") : activeCategory);
-  const list = visibleProducts();
-  const grid = $("#grid");
-  if (!list.length) {
-    const catalogEmpty = products.length === 0;
-    grid.innerHTML = '<div class="empty"><div class="big">' + (catalogEmpty ? "🛍️" : "🔍") + "</div><h2>" +
-      esc(catalogEmpty ? t("emptyTitle") : t("noResultsTitle")) + "</h2><p>" +
-      esc(catalogEmpty ? t("emptyText") : t("noResultsText")) + "</p></div>";
-    return;
-  }
-  grid.innerHTML = list.map(cardHtml).join("");
+let gridRenderToken = 0;
+let sliderObserver = null;
 
-  // card click -> detail (but not when a button was pressed)
-  $$(".card", grid).forEach(card => {
-    card.addEventListener("click", e => {
-      if (e.target.closest("button")) return;
-      openDetail(Number(card.dataset.id));
-    });
+function loadSliderImages(slider) {
+  $$("img[data-src]", slider).forEach(im => {
+    im.src = im.dataset.src;
+    im.removeAttribute("data-src");
   });
-  $$("[data-add]", grid).forEach(b => b.addEventListener("click", () => addToCart(Number(b.dataset.add), 1)));
-  $$("[data-wish]", grid).forEach(b => b.addEventListener("click", () => toggleWish(Number(b.dataset.wish))));
-  $$("[data-share]", grid).forEach(b => b.addEventListener("click", () => shareProduct(Number(b.dataset.share))));
+}
 
-  // auto-swipe sliders + touch swipe
+function setupSliders(root) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $$("[data-slider]", grid).forEach(slider => {
+  $$("[data-slider]", root).forEach(slider => {
+    if (slider.dataset.ready) return;
+    slider.dataset.ready = "1";
     const imgs = $$("img", slider);
     if (imgs.length < 2) return;
     const dots = $$(".dots i", slider);
-    let idx = 0;
+    let idx = 0, timer = null;
     const show = i => {
+      loadSliderImages(slider);
       idx = (i + imgs.length) % imgs.length;
       imgs.forEach((im, j) => im.classList.toggle("on", j === idx));
       dots.forEach((d, j) => d.classList.toggle("on", j === idx));
     };
-    if (!reduced) sliderTimers.push(setInterval(() => show(idx + 1), 2800 + Math.random() * 900));
+    const start = () => {
+      loadSliderImages(slider);
+      if (!reduced && !timer) timer = setInterval(() => show(idx + 1), 2800 + Math.random() * 900);
+      if (timer) sliderTimers.push(timer);
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    slider._stopSlider = stop;
+    // Auto-swipe sirf tab chale jab card screen par ho — 86 timers ek saath nahi.
+    if ("IntersectionObserver" in window) {
+      if (!sliderObserver) {
+        sliderObserver = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) { if (en.target._startSlider) en.target._startSlider(); }
+            else if (en.target._stopSlider) en.target._stopSlider();
+          });
+        }, { rootMargin: "600px 0px" });
+      }
+      slider._startSlider = start;
+      sliderObserver.observe(slider);
+    } else {
+      start();
+    }
     let startX = null;
     slider.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
     slider.addEventListener("touchend", e => {
@@ -308,12 +323,56 @@ function renderGrid() {
   });
 }
 
+function renderGrid() {
+  const token = ++gridRenderToken;
+  sliderTimers.forEach(clearInterval);
+  sliderTimers = [];
+  if (sliderObserver) { sliderObserver.disconnect(); sliderObserver = null; }
+  $("#gridTitle").textContent = wishlistOnly ? t("wishlistOnly")
+    : (activeCategory === "All" ? t("allProducts") : activeCategory);
+  const list = visibleProducts();
+  const grid = $("#grid");
+  if (!list.length) {
+    const catalogEmpty = products.length === 0;
+    grid.innerHTML = '<div class="empty"><div class="big">' + (catalogEmpty ? "🛍️" : "🔍") + "</div><h2>" +
+      esc(catalogEmpty ? t("emptyTitle") : t("noResultsTitle")) + "</h2><p>" +
+      esc(catalogEmpty ? t("emptyText") : t("noResultsText")) + "</p></div>";
+    return;
+  }
+  // Default view mein pehle 24 products foran, baaki background chunks mein —
+  // page ek dum khulta hai aur saare 86 khud hi aa jate hain.
+  // Search/category/sort/wishlist mein filtered results poore ek saath aate hain.
+  const isDefaultView = !searchQuery && activeCategory === "All" && !wishlistOnly && activeSort === "new";
+  const FIRST_BATCH = 24, CHUNK = 24;
+  let rendered = Math.min(isDefaultView ? FIRST_BATCH : list.length, list.length);
+  grid.innerHTML = list.slice(0, rendered).map((p, i) => cardHtml(p, i)).join("");
+  setupSliders(grid);
+  const renderRest = () => {
+    if (token !== gridRenderToken || rendered >= list.length) return;
+    const next = list.slice(rendered, rendered + CHUNK);
+    grid.insertAdjacentHTML("beforeend",
+      next.map((p, i) => cardHtml(p, rendered + i)).join(""));
+    rendered += next.length;
+    setupSliders(grid);
+    if (rendered < list.length) schedule();
+  };
+  const schedule = () => {
+    if ("requestIdleCallback" in window) requestIdleCallback(renderRest, { timeout: 600 });
+    else setTimeout(renderRest, 60);
+  };
+  if (rendered < list.length) schedule();
+}
+
 /* ---------- wishlist / share ---------- */
 function toggleWish(id) {
   if (wishlist.has(id)) { wishlist.delete(id); toast(t("unwished")); }
   else { wishlist.add(id); toast(t("wished")); }
   localStorage.setItem("im_wishlist", JSON.stringify([...wishlist]));
-  renderGrid();
+  if (wishlistOnly) { renderGrid(); return; }
+  $$('[data-wish="' + id + '"]').forEach(b => {
+    b.classList.toggle("wished", wishlist.has(id));
+    b.textContent = wishlist.has(id) ? "❤️" : "🤍";
+  });
 }
 async function shareProduct(id) {
   const p = products.find(x => x.id === id);
@@ -359,8 +418,9 @@ function renderDetail(id, scrollTop) {
   $("#detailContent").innerHTML =
     '<div class="detail-gallery" id="detailGallery">' +
       (imgs.length
-        ? imgs.map((src, i) => '<img src="' + esc(src) + '" alt="' + esc(p.name) + '" class="' +
-            (i === 0 ? "on" : "") + '">').join("")
+        ? imgs.map((src, i) => '<img src="' + esc(src) + '" alt="' + esc(p.name) +
+            '" width="900" height="900" decoding="async" loading="' + (i === 0 ? "eager" : "lazy") + '"' +
+            (i === 0 ? ' fetchpriority="high"' : "") + ' class="' + (i === 0 ? "on" : "") + '">').join("")
         : '<div class="no-photo">📦</div>') +
       (pct ? '<span class="discount-badge">-' + pct + "%</span>" : "") +
       (p.lot_tag ? '<span class="lot-tag">' + esc(p.lot_tag) + "</span>" : "") +
@@ -503,7 +563,7 @@ function renderCart() {
       if (!p) return "";
       const img = productImages(p)[0];
       return '<div class="cart-item">' +
-        (img ? '<img src="' + esc(img) + '" alt="">' : '<img alt="">') +
+        (img ? '<img src="' + esc(img) + '" alt="" width="62" height="62" loading="lazy" decoding="async">' : '<img alt="">') +
         '<div class="info"><b>' + esc(p.name) + "</b><span>" + money(p.price) + " × " + cart[id] +
           " = " + money(p.price * cart[id]) + "</span></div>" +
         '<div class="qty"><button type="button" data-dec="' + id + '">−</button><b>' + cart[id] +
@@ -573,6 +633,27 @@ function openGroup() {
     encodeURIComponent(greeting), "_blank", "noopener");
 }
 
+/* ---------- catalog background refresh ---------- */
+function gridSignature(list) {
+  return list.map(p => [p.id, p.name, p.price, p.old_price, p.category, p.lot_tag,
+    p.in_stock, p.tagline, p.tagline_ur, p.image_file,
+    Array.isArray(p.images) ? p.images.join(",") : ""].join("|")).join(";");
+}
+async function refreshCatalogInBackground() {
+  try {
+    const res = await fetch("catalog.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) return;
+    const changed = gridSignature(data) !== gridSignature(products);
+    products = data; // poori tafseel (specs/highlights) ab detail ke liye tayyar
+    if (changed) { renderChips(); renderGrid(); }
+    if (detailId != null) renderDetail(detailId, false);
+  } catch (e) {
+    // fetch fail (file:// waghera) — embedded catalog hi chalta rahega.
+  }
+}
+
 /* ---------- wiring ---------- */
 function setNavActive(id) {
   $$(".bottom-nav button").forEach(b => b.classList.toggle("active", b.id === id));
@@ -584,7 +665,7 @@ function toggleSearch(force) {
   if (open) setTimeout(() => $("#searchInput").focus(), 60);
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
   visitorCounter();
   $("#langEn").addEventListener("click", () => setLang("en"));
   $("#langUr").addEventListener("click", () => setLang("ur"));
@@ -599,8 +680,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderGrid();
     $("#gridTitle").scrollIntoView({ behavior: "smooth" });
   });
-  $("#searchInput").addEventListener("input", e => { searchQuery = e.target.value.trim(); renderGrid(); });
+  let searchTimer;
+  $("#searchInput").addEventListener("input", e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { searchQuery = e.target.value.trim(); renderGrid(); }, 120);
+  });
   $("#searchInput").addEventListener("keydown", e => { if (e.key === "Enter") $("#searchGo").click(); });
+  $("#grid").addEventListener("click", e => {
+    const add = e.target.closest("[data-add]");
+    if (add) { addToCart(Number(add.dataset.add), 1); return; }
+    const wish = e.target.closest("[data-wish]");
+    if (wish) { toggleWish(Number(wish.dataset.wish)); return; }
+    const share = e.target.closest("[data-share]");
+    if (share) { shareProduct(Number(share.dataset.share)); return; }
+    const card = e.target.closest(".card");
+    if (card && !e.target.closest("button")) openDetail(Number(card.dataset.id));
+  });
   $("#cartBtn").addEventListener("click", openCart);
   $("#cartClose").addEventListener("click", closeCart);
   $("#overlay").addEventListener("click", closeCart);
@@ -628,21 +723,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (e.key === "Escape") { closeCart(); if (detailId != null) closeDetail(); }
   });
 
-  // Pehle embedded catalog se products foran dikhao, taake file:// ya
-  // in-app viewer mein bhi front page khaali na rahe (wahan fetch fail hota hai).
+  // Products embedded catalog se FORAN dikhao — catalog.json ke fetch ka
+  // intezaar bilkul nahi, is liye page khulte hi products nazar aate hain.
   products = Array.isArray(window.AHMED_MART_CATALOG) ? window.AHMED_MART_CATALOG : [];
-  try {
-    const res = await fetch("catalog.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("catalog.json " + res.status);
-    const data = await res.json();
-    // HTTP/Render par catalog.json hi source of truth hai (cPanel publish updates).
-    if (Array.isArray(data)) products = data;
-  } catch (e) {
-    // fetch fail (file:// waghera) — embedded catalog hi istemal hoga.
-  }
   applyLang();
   updateBadges();
 
   const pid = new URLSearchParams(location.search).get("product");
   if (pid && products.some(p => p.id === Number(pid))) openDetail(Number(pid));
+
+  // Background mein catalog.json se fresh data lao (cPanel se publish ki gayi
+  // updates yahin se aati hain). Grid sirf tab dobara bane jab asal mein
+  // kuch badla ho, warna screen par koi jhatka/flicker nahi aata.
+  refreshCatalogInBackground();
 });
